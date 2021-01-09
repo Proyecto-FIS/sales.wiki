@@ -126,6 +126,8 @@ Hemos creado un repositorio (https://github.com/Proyecto-FIS/kubernetes) donde h
 
 En el siguiente repositorio (https://github.com/Proyecto-FIS/api-gateway) hemos configurado un API Gateway para proporcionar un punto de entrada único a la aplicación basada en microservicios (backend). Este API Gateway se encuentra desplegado en la siguiente URL: http://coffaine-api-gateway.herokuapp.com/
 
+Se puede probar usando esta URL para obtener el catálogo de productos de la aplicación: http://coffaine-api-gateway.herokuapp.com/products
+
 6. **Implementación de un mecanismo de autenticación homogéneo para todos los microservicios.**
 
 En una reunión de seguimiento comentamos este tema y nos indicó que con tener la autenticación delegada en el microservicio de usuarios usando JWT era suficiente para cumplir con este punto.

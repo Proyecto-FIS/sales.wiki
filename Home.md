@@ -134,6 +134,12 @@ En una reunión de seguimiento comentamos este tema y nos indicó que con tener 
 
 ## Análisis de los esfuerzos (en horas) dedicadas por cada uno
 
+Hemos usado la aplicación web de Clockify para tomar nota de las horas de esfuerzo dedicadas por cada uno.
+
 ### Andrés Martínez García
 
+Se puede observar el reporte aquí: https://clockify.me/shared/5ff9ffe565e16a4b90d1ed40
+
 ### Antonio Martínez Rojas
+
+Se puede observar el reporte aquí: https://clockify.me/shared/5ffa005ed0277a42967cb299

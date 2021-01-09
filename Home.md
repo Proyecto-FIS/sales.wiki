@@ -6,7 +6,7 @@ Nivel hasta 10 puntos
 
 ## Justificación de cómo han ido consiguiendo cada uno de los requisitos del microservicio
 
-Requisitos del microservicio básico:
+<ins>Requisitos del microservicio básico:</ins>
 
 1. **El backend debe ser una API REST tal como se ha visto en clase implementando al menos los métodos GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado.**
 
@@ -56,7 +56,7 @@ En este enlace (https://github.com/Proyecto-FIS/sales/tree/main/test/integration
 
 La autenticación en este microservicio es delegada al microservicio de usuarios. Todas las URL de este microservicio deben recibir un token del usuario que será validado por el microservicio de usuarios. Estamos usando JWT (JSON Web Tokens) como sistema de autenticación.
 
-Requisitos del microservicio avanzado (para los 10 puntos son necesarias 8 características)
+<ins>Requisitos del microservicio avanzado (para los 10 puntos son necesarias 8 características)</ins>
 
 1. **Implementar un frontend con rutas y navegación**
 
@@ -84,11 +84,11 @@ Como se puede observar en https://github.com/Proyecto-FIS/frontend/tree/main/src
 
 8. **Implementación de un mecanismo de autenticación más completo.**
 
-Requisitos de la aplicación basada en microservicios básica (solo hay 1 requisito)
+<ins>Requisitos de la aplicación basada en microservicios básica (solo hay 1 requisito)</ins>
 
 1. **Interacción completa entre todos los microservicios de la aplicación integrando información.**
 
-Requisitos de la aplicación basada en microservicios avanzada (para los 10 puntos son necesarias 6 características)
+<ins>Requisitos de la aplicación basada en microservicios avanzada (para los 10 puntos son necesarias 6 características)</ins>
 
 Para este caso se especificarán las tareas realizadas por esta pareja para lograr los objetivos comunes de la aplicación.
 

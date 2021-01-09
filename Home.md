@@ -78,15 +78,29 @@ Como se puede observar en https://github.com/Proyecto-FIS/frontend/tree/main/src
 
 5. **Añadir validación no trivial a los formularios del frontend.**
 
+Tenemos una serie de validadores definidos en la siguiente URL: https://github.com/Proyecto-FIS/frontend/blob/main/src/utils/Validators.js, donde un método de validación no trivial es usando expresiones regulares.
+
+Un ejemplo de un componente correspondiente a este microservicio con un formulario que usa validación reactiva es el siguiente: https://github.com/Proyecto-FIS/frontend/blob/main/src/routes/BillingProfileForm.js
+
+En el ejemplo anterior, se pueden observar los validadores usados en cada uno de los campos del formulario, así como el tratamiento de los errores y la prevención de enviar el formulario si hay errores de validación en el mismo.
+
 6. **Uso de mongoose para validar los objetos antes de almacenarlos en la base de datos.**
+
+Si miramos los ficheros de modelos del microservicio (https://github.com/Proyecto-FIS/sales/tree/main/source/models) los campos de cada modelo presentan validación de datos en su definición.
 
 7. **Tener el API REST documentado con swagger.**
 
+Puede consultarse aquí: http://coffaine-sales.herokuapp.com/api-docs
+
 8. **Implementación de un mecanismo de autenticación más completo.**
+
+Como se dijo antes, la autenticación de este microservicio se ha delegado en el microservicio de usuarios. De todas formas, les hemos proporcionado documentación a dicha pareja para facilitar la implementación de JWT en JavaScript: https://www.youtube.com/playlist?list=PLYQSCk-qyTW2ewJ05f_GKHtTIzjynDgjK
 
 <ins>Requisitos de la aplicación basada en microservicios básica (solo hay 1 requisito)</ins>
 
 1. **Interacción completa entre todos los microservicios de la aplicación integrando información.**
+
+Este microservicio hace uso del microservicio de usuarios para la autenticación, el microservicio de deliveries para enviar entregas de productos que hayan sido comprados y con el microservicio de productos para computar el precio final de los artículos comprados. De forma que este microservicio tiene una interacción completa entre todos ellos.
 
 <ins>Requisitos de la aplicación basada en microservicios avanzada (para los 10 puntos son necesarias 6 características)</ins>
 
@@ -94,15 +108,27 @@ Para este caso se especificarán las tareas realizadas por esta pareja para logr
 
 1. **Implementación del patrón "circuit breaker" en las comunicaciones con otros servicios.**
 
+Hemos usado HystrixJS para implementar el patrón Circuit Breaker, usado en las comunicaciones con otros microservicios y con la API de Stripe. Además, hemos implementado el Dashboard de Hystrix para monitorizar los flujos de paquetes entre nuestro microservicio y el resto de servicios: http://coffaine-sales.herokuapp.com/hystrix/
+
 2. **Tener un front end común que integre los frontends de cada uno de los microservicios.**
+
+Hemos creado un frontend común para el proyecto, disponible en http://coffaine.herokuapp.com/. El repositorio de dicho frontend está en https://github.com/Proyecto-FIS/frontend. En la carpeta src/components, existe una carpeta por microservicio con los componentes desarrollados por cada pareja para su microservicio, así como una carpeta Common con los componentes compartidos por el resto de la aplicación.
 
 3. **Realizar pruebas de integración automatizadas con los otros microservicios utilizando el sistema de integración continua.**
 
+En las pruebas end-to-end (https://github.com/Proyecto-FIS/sales/tree/main/test/e2e) las rutas que hacen uso de otros microservicios necesitan que los microservicios pertinentes estén arrancados en producción y funcionen adecuadamente. En caso contrario, los test fallarán. Este tipo de test nos ha ayudado mucho para saber cuándo ha habido cambios en la API de algún microservicio que ha afectado a la funcionalidad del nuestro.
+
 4. **Uso de Kubernetes para el despliegue completo de todos los microservicios.**
+
+Hemos creado un repositorio (https://github.com/Proyecto-FIS/kubernetes) donde hemos almacenado los manifiestos para el despliegue en Kubernetes de la aplicación completa (microservicios, API Gateway y frontend). Hemos logrado este despliegue en local haciendo uso de Minikube, aunque los manifiestos son completamente válidos para un despliegue en la nube (como AWS) o en un cluster de equipos que tengamos de forma física (usando kubeadm, por ejemplo).
 
 5. **Hacer uso de un API Gateway.**
 
+En el siguiente repositorio (https://github.com/Proyecto-FIS/api-gateway) hemos configurado un API Gateway para proporcionar un punto de entrada único a la aplicación basada en microservicios (backend). Este API Gateway se encuentra desplegado en la siguiente URL: http://coffaine-api-gateway.herokuapp.com/
+
 6. **Implementación de un mecanismo de autenticación homogéneo para todos los microservicios.**
+
+En una reunión de seguimiento comentamos este tema y nos indicó que con tener la autenticación delegada en el microservicio de usuarios usando JWT era suficiente para cumplir con este punto.
 
 ## Análisis de los esfuerzos (en horas) dedicadas por cada uno
 
